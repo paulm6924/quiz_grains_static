@@ -1,0 +1,459 @@
+/*
+ * Fichier : static/style.css
+ * Description : Feuille de style principale pour l'application Quiz Grains de Beauté.
+ */
+
+/* ==========================================================================
+   1. Importation de la police Righteous
+   ========================================================================== */
+@import url('https://fonts.googleapis.com/css2?family=Righteous&display=swap');
+
+/* ==========================================================================
+   2. Styles Généraux du Corps (body) et Conteneur Principal
+   ========================================================================== */
+body {
+    margin: 0;
+    font-family: 'Righteous', sans-serif;
+    background-color: #f0f0f0; /* Couleur d'arrière-plan du body */
+    color: #333;
+    display: flex; /* Active Flexbox pour centrer le contenu */
+    justify-content: center; /* Centre horizontalement le contenu */
+    align-items: center; /* Centre verticalement le contenu */
+    min-height: 100vh; /* Assure que le body prend au moins toute la hauteur de la fenêtre */
+    overflow: hidden; /* Cache le débordement */
+    position: relative;
+    box-sizing: border-box;
+}
+
+.container {
+    background-color: rgba(255, 255, 255, 0.9); /* Fond blanc semi-transparent */
+    padding: 30px; /* Espacement interne */
+    border-radius: 15px; /* Coins arrondis */
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2); /* Ombre portée prononcée */
+    text-align: center; /* Texte centré */
+    max-width: 90%; /* Largeur maximale relative */
+    width: 1000px; /* Largeur fixe par défaut pour le conteneur */
+    position: relative;
+    z-index: 2; /* S'assure qu'il est au-dessus d'autres éléments de fond */
+    box-sizing: border-box;
+
+    /* Assure que le conteneur lui-même est un Flexbox pour son contenu interne si nécessaire */
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    max-height: 95vh; 
+    overflow-y: auto;
+}
+
+/* Style SPÉCIFIQUE pour le conteneur du Niveau 1 */
+
+/* Style pour le conteneur du Niveau 3 si vous voulez qu'il soit différent/plus grand que le Niveau 1 */
+/* Si le Niveau 3 a un ID comme 'level-3-quiz-container', vous pouvez le styliser séparément ici */
+/* #level-3-quiz-container {
+     min-height: 70vh;
+} */
+
+
+/* ==========================================================================
+   3. Styles pour le Fond Défilant (Si vous avez un élément pour ça)
+   ========================================================================== */
+.scrolling-background {
+    position: fixed; /* Fixe l'élément en fond par rapport à la vue */
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    /* C'est ici que l'image de fond doit être définie */
+    background-image: url('image_de_fond/AFFICHE.jpg');    background-size: cover; /* S'assure que l'image couvre toute la zone, sans déformation */
+    background-position: center; /* Centre l'image */
+    background-repeat: no-repeat; /* Empêche la répétition de l'image */
+    z-index: 1; /* S'assure qu'il est en arrière-plan (derrière le .container) */
+}
+
+/* ==========================================================================
+   4. Styles de l'Accueil (Accueil, Titres, Boutons)
+   ========================================================================== */
+#accueil h1 {
+    font-size: 3.5em;
+    color: #2c3e50;
+    margin-bottom: 20px;
+    text-shadow: 2px 2px 5px rgba(0,0,0,0.2);
+    font-family: 'Righteous', cursive;
+}
+
+#accueil p {
+    font-size: 1.2em;
+    margin-bottom: 30px;
+    color: #555;
+}
+
+button { /* Styles par défaut pour TOUS les boutons, y compris ceux de l'accueil */
+    background-color: #4CAF50;
+    color: white;
+    padding: 15px 30px;
+    border: none;
+    border-radius: 8px;
+    font-size: 1.3em;
+    cursor: pointer;
+    transition: background-color 0.3s ease, transform 0.2s ease;
+    margin: 10px;
+    font-family: 'Righteous', sans-serif;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+
+button:hover {
+    background-color: #45a049;
+    transform: translateY(-2px);
+}
+
+button:active {
+    transform: translateY(0);
+    box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+}
+
+/* ==========================================================================
+   5. Styles de la Zone de Jeu (inclut tous les niveaux)
+   ========================================================================== */
+#jeu {
+    /* Je suppose que #jeu est le conteneur direct des éléments du quiz */
+    /* Il doit être visible lorsque le quiz est actif */
+    display: block; /* S'assurer qu'il n'est pas masqué par défaut si le JS l'affiche */
+    padding: 10px; /* Padding interne pour le contenu du jeu */
+    /* Ces styles généraux s'appliquent à tous les niveaux à moins d'être surchargés par des IDs */
+}
+
+#jeu h1 { /* Titres des niveaux (générique) */
+    font-size: 2em;
+    color: #2c3e50;
+    margin-bottom: 10px;
+    font-family: 'Righteous', cursive;
+}
+
+#question-image { /* Image de question (générique) */
+    max-width: 100%;
+    height: auto;
+    max-height: 35vh;
+    border-radius: 10px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+    margin-bottom: 15px;
+    animation-duration: 0.5s;
+    animation-fill-mode: forwards;
+}
+
+#question-texte { /* Texte de la question (générique) */
+    font-size: 1.8em;
+    color: #444;
+    margin-bottom: 15px;
+    min-height: 2.5em;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.buttons { /* Conteneur des boutons (générique) */
+    margin-top: 15px;
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+}
+
+/* Boutons Oui/Non (générique) */
+#btn-vert {
+    background-color: #28a745;
+    padding: 18px 40px;
+    font-size: 1.5em;
+}
+#btn-vert:hover {
+    background-color: #218838;
+}
+
+#btn-rouge {
+    background-color: #dc3545;
+    padding: 18px 40px;
+    font-size: 1.5em;
+}
+#btn-rouge:hover {
+    background-color: #c82333;
+}
+
+#btn-credit { /* Bouton de crédit (générique) */
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    background-color: #3498db;
+    z-index: 10;
+}
+#btn-credit:hover {
+    background-color: #2980b9;
+}
+
+#score { /* Score (générique) */
+    font-size: 1.5em;
+    font-weight: bold;
+    margin-top: 15px;
+    color: #333;
+}
+
+/* Styles pour la barre de progression (générique) */
+#progression {
+    width: 100%;
+    background-color: #e0e0e0;
+    border-radius: 5px;
+    margin-bottom: 15px;
+    height: 25px;
+    overflow: hidden;
+    position: relative;
+}
+#progression-barre {
+    width: 100%;
+    height: 100%;
+    position: relative;
+}
+#progression-remplie {
+    height: 100%;
+    width: 0%;
+    background-color: #2ecc71;
+    border-radius: 5px;
+    transition: width 0.5s ease-in-out;
+}
+#progression-texte {
+    position: absolute;
+    width: 100%;
+    text-align: center;
+    line-height: 25px;
+    color: #555;
+    font-size: 0.9em;
+    top: 0;
+    left: 0;
+}
+
+/* Messages de réponse (générique) */
+#message {
+    margin-bottom: 10px;
+    font-weight: bold;
+    font-size: 1.3em;
+    min-height: 1.5em;
+    color: #333;
+}
+
+/* Effets visuels pour les réponses (générique) */
+.bonne-reponse {
+    border: 5px solid #28a745;
+    box-shadow: 0 0 20px rgba(40, 167, 69, 0.6);
+}
+.mauvaise-reponse {
+    border: 5px solid #dc3545;
+    box-shadow: 0 0 20px rgba(220, 53, 69, 0.6);
+}
+
+/* Animation d'entrée pour les images (générique) */
+@keyframes entree {
+    from {
+        opacity: 0;
+        transform: scale(0.8);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+.entree {
+    animation-name: entree;
+}
+
+/* ==========================================================================
+   6. Styles de la Vidéo (si présente)
+   ========================================================================== */
+#video-container {
+    position: relative;
+    width: 80%; /* Ajustez la largeur si nécessaire */
+    max-width: 600px;
+    margin: 20px auto;
+    aspect-ratio: 16 / 9; /* Pour maintenir le ratio 16:9 des vidéos YouTube */
+    background-color: #000;
+    border-radius: 10px;
+    overflow: hidden;
+    cursor: pointer;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+}
+
+#youtube-intro-video {
+    width: 100%;
+    height: 100%;
+    position: absolute;
+    top: 0;
+    left: 0;
+    border: none;
+    transition: transform 0.3s ease-in-out;
+}
+
+#youtube-intro-video:hover {
+    transform: scale(1.02);
+}
+
+#video-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.5);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: white;
+    font-size: 2em;
+    font-weight: bold;
+    opacity: 0;
+    transition: opacity 0.3s ease-in-out;
+    pointer-events: none;
+}
+
+#video-container:hover #video-overlay {
+    opacity: 1;
+}
+/* ==========================================================================
+   7. Styles pour la page de Crédits
+   ========================================================================= */
+#credits-page {
+    background-color: white;
+    padding: 40px;
+    border-radius: 20px;
+    box-shadow: 0 0 30px rgba(0,0,0,0.1);
+    text-align: center;
+    width: 90%;
+    max-width: 800px;
+    position: relative;
+    margin: 20px auto;
+}
+.credits-content h2 {
+    color: #2c3e50;
+    margin-bottom: 25px;
+    font-size: 2.2em;
+}
+.credits-content h3 {
+    color: #34495e;
+    margin-top: 30px;
+    margin-bottom: 15px;
+    font-size: 1.6em;
+}
+.credits-content p, .credits-content ul {
+    font-size: 1.1em;
+    line-height: 1.6;
+    color: #555;
+    margin-bottom: 15px;
+}
+.credits-content ul {
+    list-style-type: none;
+    padding: 0;
+    margin: 0 auto 20px;
+    max-width: 600px;
+    text-align: left;
+}
+.credits-content ul li {
+    margin-bottom: 8px;
+}
+.credits-content ul ul {
+    margin-left: 20px;
+    font-size: 0.95em;
+    color: #666;
+}
+.credits-content .copyright {
+    margin-top: 30px;
+    font-size: 0.9em;
+    color: #888;
+}
+.credits-content button {
+    background-color: #007bff;
+    color: white;
+    margin-top: 30px;
+    padding: 12px 25px;
+    font-size: 18px;
+    border-radius: 10px;
+}
+.credits-content button:hover {
+    background-color: #0056b3;
+}
+
+/* ==========================================================================
+   8. Responsive Design (Ajustements pour les petits écrans)
+   ========================================================================== */
+@media (max-width: 768px) {
+    .container {
+        padding: 20px;
+        max-width: 95%;
+        width: auto;
+    }
+    #accueil h1 {
+        font-size: 2.5em;
+    }
+    button {
+        padding: 12px 25px;
+        font-size: 1em;
+    }
+    .buttons {
+        flex-direction: column;
+        gap: 10px;
+    }
+    #btn-vert, #btn-rouge {
+        padding: 15px 30px;
+        font-size: 1.2em;
+        width: 80%;
+        margin: 0 auto;
+    }
+    #question-texte {
+        font-size: 1.5em;
+    }
+    #score {
+        font-size: 1.2em;
+    }
+    #progression {
+        height: 20px; /* Légèrement plus petite sur mobile */
+    }
+    #progression-texte {
+        line-height: 20px;
+    }
+    #video-container {
+        width: 95%;
+    }
+}
+
+@media (max-width: 480px) {
+    #accueil h1 {
+        font-size: 2em;
+    }
+    #question-texte {
+        font-size: 1.2em;
+    }
+    #message {
+        font-size: 1em;
+    }
+}
+
+/* ==========================================================================
+   9. Niveau 2 (Styles spécifiques si différents des autres niveaux)
+   ========================================================================== */
+/* Si Niveau 2 a des images cliquables spécifiques */
+#question-image { /* Ce sélecteur existe déjà mais je le mets ici pour montrer qu'il peut être override */
+    width: 250px;
+    height: 250px;
+    object-fit: cover;
+    border-radius: 10px;
+    box-shadow: 0 0 10px rgba(0,0,0,0.1);
+}
+.clickable-image { /* Pour les images cliquables de Niveau 2 */
+    width: 175px;
+    height: 175px;
+    object-fit: cover;
+    border-radius: 10px;
+    box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    cursor: pointer;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.clickable-image:hover {
+    transform: scale(1.03);
+    box-shadow: 0 0 15px rgba(0,0,0,0.2);
+}
