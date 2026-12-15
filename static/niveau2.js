@@ -16,7 +16,10 @@ const paires = [
     { mechant: "static/image_nv_2/Image19.jpg", gentil: "static/image_nv_2/Image20.jpg" },
     { mechant: "static/image_nv_2/Image21.jpg", gentil: "static/image_nv_2/Image22.jpg" },
     { gentil: "static/image_nv_2/Image23.jpg", mechant: "static/image_nv_2/Image24.jpg" },
-    { mechant: "static/image_nv_2/Image25.jpg", gentil: "static/image_nv_2/Image26.jpg" }
+    { mechant: "static/image_nv_2/Image25.jpg", gentil: "static/image_nv_2/Image26.jpg" },
+    { gentil: "static/image_nv_2/Image27.jpg", mechant: "static/image_nv_2/Image28.jpg" },
+    { mechant: "static/image_nv_2/Image29.jpg", gentil: "static/image_nv_2/Image30.png" },
+    { gentil: "static/image_nv_2/Image31.jpg", mechant: "static/image_nv_2/Image32.jpg" }
 ];
 
 let index = 0;
